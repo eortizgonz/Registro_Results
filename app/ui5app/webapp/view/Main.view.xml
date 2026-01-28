@@ -122,6 +122,108 @@
 					</fb:FilterBar>
 				</f:content>
 			</f:DynamicPageHeader>
+		<ScrollContainer vertical="true">
+				<content>
+					<!--
+						<Bar>
+							<contentLeft>
+								<Button icon="sap-icon://save" id="oBtnNuevaRelacionMP" text="Buscar" type="Emphasized" class="sapUiTinyMarginEnd" enabled="true" 
+									press="onNuevaRelacionMP"/>				
+							</contentLeft> 
+						</Bar>
+						<VBox  width="50%" direction="Column" class=" sapUiSmallMargin"></VBox>
+					-->
+					<HBox width="99%" class="sapUiSmallMarginBegin sapUiTinyMarginBeginEnd">
+						<VBox  width="70%" direction="Column" >
+							<HBox width="99%" class="sapUiSmallMarginBegin">
+								<items>
+									<MessageStrip
+										id="oMessageStrip"
+										text=""
+										type="Information"
+										enableFormattedText="true"
+										showIcon="true"
+										visible="false"
+										showCloseButton="false"
+										class="sapUiTinyMarginTop sapUiSmallMarginEnd">
+									</MessageStrip>
+								</items>
+								<items>
+									<Button id="oBtnExport" tooltip="Exportar Novedades" visible="false" icon="sap-icon://excel-attachment" press="onDataExport" enabled="false" 
+										class="sapUiTinyMarginTop"/>
+								</items>
+							</HBox>	
+						</VBox>
+						
+					</HBox>
+					
+<!-- TABLA 1-->		<table:Table id="oIdTableRegistroResult" selectionMode = "Single" selectionBehavior="Row" width= "90%"  visibleRowCount="10" updateFinished="onLoad"
+						threshold = "10" editable = "false" enableBusyIndicator = "false" enableColumnReordering = "false" enableGrouping="false" enableSelectAll="false" 
+						showColumnVisibilityMenu = "true" showNoData = "true" enableCellFilter = "false" class="sapUiSmallMargin" alternateRowColors="true" visible="false"
+						rows = "{path : 'registroResultModel>/Rowsets/Rowset/0/Row', sorter: {path:'registroResultModel>CHAR_INS'} }" >
+						
+						<table:extension>
+							<Toolbar style="Clear"> 
+							 	<Title id="title" text="Características de Inspección"/>
+								<ToolbarSpacer/>	
+							 	<Text text="Hora Punto Inspección a SAP"/>
+								<TimePicker
+										id="oHoraNotifToSap"
+										value=""
+										valueFormat="yyy-MM-dd HH:mm"
+										displayFormat="HH:mm"
+										width="8%"
+										change=""
+										class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+								<Input value="" width="100px" textAlign="Initial" change=""  visible="false" />
+							</Toolbar>
+						<!--	</OverflowToolbar>  -->
+						</table:extension>
+						
+						<table:columns>
+							
+							<table:Column  hAlign="Left" sortProperty="LOTE_INS" visible="true"  filterProperty="LOTE_INS" width="15%">
+								<Text text="Lote Inspección" />
+								<table:template>
+									<Text  text="{registroResultModel>LOTE_INS}" />
+								</table:template>
+							</table:Column>
+							
+							<table:Column  hAlign="Left" sortProperty="ARTICULO" visible="true"  filterProperty="ARTICULO" width="25%">
+								<Text text="Artículo" />
+								<table:template>
+									<Text  text="{registroResultModel>ARTICULO}" />
+								</table:template>
+							</table:Column>
+							
+							<table:Column  hAlign="Left" sortProperty="CHAR_DESC" visible="true"  filterProperty="CHAR_DESC" width="32%">
+								<Text text="Característica Insp." />
+								<table:template>
+									<Text  text="{registroResultModel>CHAR_DESC}" />
+								</table:template>
+							</table:Column>
+							
+							<table:Column  hAlign="Center" sortProperty="CANT_MUESTRA" visible="false"  filterProperty="CANT_MUESTRA" >
+								<Text text="N° Muestras" />
+								<table:template>
+									<Text  text="{registroResultModel>CANT_MUESTRA}" />
+								</table:template>
+							</table:Column>
+							
+							<table:Column  hAlign="Center"  visible="true" width="28%">
+								<Text text="Registrar Resultado" />
+								<table:template>
+									<core:Icon  id="oIdIconModal" src="{registroResultModel>ICO_UPDATE}" color="{registroResultModel>ICO_COLOR}" size="1.4em" press="onOpenModalSetVar" enabled="true"/>
+								</table:template>
+							</table:Column>
+						
+						</table:columns>
+						
+
+					</table:Table>
+					
+				</content>
+			</ScrollContainer>
 
       </content>
     </Page>
